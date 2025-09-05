@@ -1,0 +1,68 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int energia = 100, oxigenio = 100, comida = 100, moral = 100;
+
+void mostrarStatus() {
+    printf("\n--- STATUS DA ESTAÇÃO ---\n");
+    printf("Energia: %d\n", energia);
+    printf("Oxigênio: %d\n", oxigenio);
+    printf("Comida: %d\n", comida);
+    printf("Moral: %d\n", moral);
+}
+
+void eventoAleatorio() {
+    int evento = rand() % 4;
+    switch(evento) {
+        case 0:
+            printf("\nFalha no sistema de oxigênio!\n");
+            oxigenio -= 20;
+            break;
+        case 1:
+            printf("\nAtaque de micrometeoritos!\n");
+            energia -= 30;
+            break;
+        case 2:
+            printf("\nTripulação está desmotivada.\n");
+            moral -= 25;
+            break;
+        case 3:
+            printf("\nPane no reator!\n");
+            energia -= 40;
+            break;
+    }
+}
+
+void acaoJogador() {
+    int escolha;
+    printf("\nEscolha uma ação:\n");
+    printf("1 - Reparar sistema (gasta energia)\n");
+    printf("2 - Redistribuir oxigênio\n");
+    printf("3 - Alimentar tripulação\n");
+    printf("4 - Motivar equipe\n");
+    scanf("%d", &escolha);
+
+    switch(escolha) {
+        case 1: energia -= 10; oxigenio += 10; break;
+        case 2: oxigenio += 15; energia -= 5; break;
+        case 3: comida -= 10; moral += 10; break;
+        case 4: moral += 20; energia -= 10; break;
+        default: printf("Ação inválida.\n");
+    }
+}
+
+int main() {
+    srand(time(NULL));
+    int turno = 1;
+
+    while (energia > 0 && oxigenio > 0 && comida > 0 && moral > 0) {
+        printf("\n=== TURNO %d ===\n", turno++);
+        mostrarStatus();
+        eventoAleatorio();
+        acaoJogador();
+    }
+
+    printf("\n💀 Fim de jogo. A estação não resistiu.\n");
+    return 0;
+}
